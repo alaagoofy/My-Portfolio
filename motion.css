@@ -1,0 +1,61 @@
+/* Studio motion language. Short, finite, composited transitions; no permanent GPU layers. */
+:root{--motion-ease:cubic-bezier(.18,.78,.24,1);--motion-quick:180ms}
+.intro h1 .hero-first,.intro h1 .hero-second,.intro h1 .dot{display:inline-block}
+.intro h1 .hero-second{padding-left:.10em}
+.artwork #artifact-image,.artwork #artifact-detail{animation:none}
+.artwork[aria-busy=true] #artifact-image,.artwork[aria-busy=true] #artifact-detail{opacity:.55}
+.project-list button b{transition:transform var(--motion-quick) var(--motion-ease),color var(--motion-quick)}
+.project-list button[aria-pressed=true] b{color:var(--project-accent)}
+.project-list button[aria-pressed=true]:hover b{color:var(--project-accent)}
+.artifact-controls button{transition:background-color var(--motion-quick),color var(--motion-quick)}
+.artifact-controls button[aria-pressed=true]{box-shadow:inset 0 -3px 0 #ffffff40}
+.read-case span{transition:transform var(--motion-quick) var(--motion-ease)}
+.index-link{transition:background-color var(--motion-quick),color var(--motion-quick)}
+.index-link:hover{padding-left:0;padding-right:0}
+.ix-name,.archive-entry>span:first-child{transition:transform .24s var(--motion-ease)}
+.reading-progress>div{width:100%;transform:scaleX(0);transform-origin:left center;transition:none}
+.proof-bar{position:relative;isolation:isolate;background:transparent}
+.proof-bar.outcome{background:transparent}
+.proof-bar::before{content:"";position:absolute;inset:0;background:#323438;transform-origin:left center;z-index:-1}
+.proof-bar.outcome::before{background:#e84624}
+.proof-visual.motion-proof .proof-bar::before{animation:proof-fill .85s var(--motion-ease) backwards}
+.proof-visual.motion-proof .proof-bar.outcome::before{animation-delay:.14s}
+.proof-visual.motion-proof .proof-bar>div{animation:proof-label .48s var(--motion-ease) backwards;animation-delay:.44s}
+.proof-visual.motion-proof .proof-bar.outcome>div{animation-delay:.58s}
+@keyframes proof-fill{from{transform:scaleX(.01)}to{transform:scaleX(1)}}
+@keyframes proof-label{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:translateX(0)}}
+@keyframes hero-in{from{opacity:0;translate:0 .24em}to{opacity:1;translate:0 0}}
+@keyframes dot-in{from{opacity:0;scale:.2}to{opacity:1;scale:1}}
+@keyframes intro-line-in{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes small-in{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+@keyframes active-marker{from{scale:1 .12;opacity:.25}to{scale:1 1;opacity:1}}
+@keyframes active-marker-mobile{from{scale:.12 1;opacity:.25}to{scale:1 1;opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+  .intro .hero-first{animation:hero-in .58s var(--motion-ease) backwards}
+  .intro .hero-first .dot{animation:dot-in .42s var(--motion-ease) .3s backwards}
+  .intro .hero-second{animation:hero-in .65s var(--motion-ease) .16s backwards}
+  .intro-line{transform-origin:left center;animation:intro-line-in .65s var(--motion-ease) .18s backwards}
+  .intro-bottom>span,.intro-bottom>a{animation:small-in .45s var(--motion-ease) .24s backwards}
+  .studio-bar>div:first-child{animation:small-in .48s var(--motion-ease) .15s backwards}
+  .page-title h1,.dossier-title h1{animation:hero-in .58s var(--motion-ease) backwards}
+  .page-title p:not(.eyebrow),.dossier-lede{animation:small-in .45s var(--motion-ease) .14s backwards}
+  .dossier-result strong{animation:small-in .52s var(--motion-ease) .22s backwards}
+  .dossier-art>img{animation:hero-in .62s var(--motion-ease) .12s backwards}
+  .dossier-art .dossier-detail{animation-delay:.23s}
+  .project-list button[aria-pressed=true]::before{animation:active-marker .35s var(--motion-ease) backwards;transform-origin:center}
+  .studio-dialog[open],.lightbox[open]{animation:small-in .2s var(--motion-ease) backwards}
+}
+@media(hover:hover) and (pointer:fine){
+ .project-list button:hover b{transform:translateX(4px)}
+ .read-case:hover span{transform:rotate(90deg)}
+ .index-link:hover .ix-name,.archive-entry:hover>span:first-child{transform:translateX(8px)}
+ .contact-top:active,.solid-link:active{transform:translateY(1px)}
+}
+@media(max-width:800px) and (prefers-reduced-motion:no-preference){
+ .project-list button[aria-pressed=true]::before{animation-name:active-marker-mobile}
+ .intro h1 .hero-second{padding-left:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .artwork[aria-busy=true] #artifact-image,.artwork[aria-busy=true] #artifact-detail{opacity:1}
+ .project-list button:hover b,.index-link:hover .ix-name,.archive-entry:hover>span:first-child,.read-case:hover span{transform:none}
+}
